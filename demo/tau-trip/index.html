@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tau Trip — Чарын и Кольсай за выходные (демо-лендинг)</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<!-- Фон первого экрана: предзагрузка для быстрого LCP -->
+<link rel="preload" as="image" type="image/avif" media="(min-width:901px)"
+      imagesrcset="img/charyn-1280.avif 1280w, img/charyn-1920.avif 1920w, img/charyn-2560.avif 2560w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" media="(max-width:900px)"
+      imagesrcset="img/charyn-m-480.avif 480w, img/charyn-m-760.avif 760w" imagesizes="100vw" fetchpriority="high">
+<style>
+:root{--dusk:#2A1B3D;--wine:#6E2A3C;--apricot:#FFB36B;--sand:#F6E7CF;--lilac:#C9B6E4;--ink:#24172F}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Onest',system-ui,sans-serif;background:var(--sand);color:var(--ink);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--apricot);outline-offset:3px;border-radius:8px}
+.demo{background:#1A1026;color:#BFAFD6;font-size:13px;text-align:center;padding:7px 16px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.hero{position:relative;color:var(--sand);overflow:hidden;background:linear-gradient(180deg,#2A1B3D 0%,#5B2D4E 38%,#C2566A 62%,#FFB36B 84%,#FFD29E 100%)}
+
+/* ===== Фон первого экрана: фото Чарына + затемнение + солнце (21.12.2026) ===== */
+.hero .bg,.hero .bg img{position:absolute;inset:0;width:100%;height:100%}
+.hero .bg img{object-fit:cover;object-position:50% 62%;display:block}
+/* затемнение: слева под заголовком, сверху под меню, снизу к краю блока */
+.hero .shade{position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(90deg,rgba(26,16,38,.76) 0%,rgba(26,16,38,.56) 28%,rgba(26,16,38,.20) 52%,rgba(26,16,38,0) 68%),
+  linear-gradient(180deg,rgba(26,16,38,.50) 0,rgba(26,16,38,0) 150px),
+  linear-gradient(0deg,rgba(42,27,61,.42) 0,rgba(42,27,61,0) 18%)}
+/* солнце: четверть диска из левого верхнего угла, радиус — по свободному месту слева от логотипа */
+.hero .sun{--r:clamp(56px,calc((100vw - 1200px) / 2 + 20px),150px);position:absolute;left:0;top:0;width:calc(var(--r)*2);height:calc(var(--r)*2);
+  transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,#FFF6E4 0%,#FFE9C4 46%,#FFD39A 66%,#FFB36B 70.5%,rgba(255,179,107,0) 71%)}
+.hero .sun::before{content:"";position:absolute;inset:-160%;border-radius:50%;mix-blend-mode:screen;
+  background:radial-gradient(circle,rgba(255,214,160,.55) 0%,rgba(255,190,120,.28) 18%,rgba(255,160,110,.10) 34%,rgba(255,150,110,0) 50%)}
+.hero .sun::after{content:"";position:absolute;inset:-230%;border-radius:50%;mix-blend-mode:screen;opacity:.16;
+  background:repeating-conic-gradient(from 0deg,rgba(255,230,190,.9) 0deg 2.2deg,rgba(255,230,190,0) 2.2deg 11deg);
+  -webkit-mask:radial-gradient(circle,#000 14%,rgba(0,0,0,.35) 30%,transparent 48%);mask:radial-gradient(circle,#000 14%,rgba(0,0,0,.35) 30%,transparent 48%);
+  animation:rays 140s linear infinite}
+@keyframes rays{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.hero .sun::after{animation:none}}
+/* ===== /фон ===== */
+
+.top{position:relative;display:flex;align-items:center;height:80px;gap:32px;z-index:2}
+.brand{font-family:'Unbounded',sans-serif;font-weight:800;font-size:20px;letter-spacing:.02em;text-decoration:none}
+.top nav{display:flex;gap:26px;font-size:15px;opacity:.85;margin-left:auto}
+.top nav a{text-decoration:none}
+.top .wa{border:1.5px solid rgba(246,231,207,.6);border-radius:999px;padding:9px 18px;text-decoration:none;font-weight:500;font-size:15px}
+.copy{position:relative;z-index:2;padding:72px 0 330px}
+h1{font-family:'Unbounded',sans-serif;font-weight:800;font-size:76px;line-height:.98;letter-spacing:-.035em;max-width:11ch}
+.copy p{font-size:20px;max-width:40ch;margin:24px 0 32px;color:#F3DCC9}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;font:600 17px 'Onest',sans-serif;padding:17px 28px;cursor:pointer;text-decoration:none}
+.btn-a{background:var(--apricot);color:#2A1500}
+.btn-d{background:var(--dusk);color:var(--sand)}
+.dates{position:absolute;right:32px;top:150px;z-index:3;width:330px;background:rgba(26,16,38,.72);backdrop-filter:blur(8px);border:1px solid rgba(201,182,228,.28);border-radius:26px;padding:22px}
+.dates h2{font-family:'Unbounded',sans-serif;font-size:16px;font-weight:700;margin-bottom:12px}
+.date{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid rgba(201,182,228,.2);font-size:15.5px}
+.date b{font-weight:600}
+.date span{font-size:13.5px;color:var(--lilac)}
+.date em{font-style:normal;font-weight:600;color:var(--apricot)}
+.date.low em{color:#FF8E8E}
+.price{margin-top:14px;font-size:14px;color:var(--lilac)}
+.price b{display:block;font-family:'Unbounded',sans-serif;font-size:30px;color:var(--sand);font-weight:700}
+section{padding:84px 0}
+h2.t{font-family:'Unbounded',sans-serif;font-size:42px;line-height:1.05;letter-spacing:-.03em;font-weight:800;max-width:18ch;margin-bottom:36px}
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.day{background:#fff;border-radius:30px;padding:30px}
+.day h3{font-family:'Unbounded',sans-serif;font-size:22px;font-weight:700;margin-bottom:18px}
+.day h3 small{display:block;font-family:'Onest';font-size:14px;font-weight:500;color:#8A6F7C;letter-spacing:0;margin-bottom:4px}
+.step{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:12px 0;border-top:1px solid #EFE2D2}
+.step time{font-weight:600;color:var(--wine)}
+.inc{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.inc div{border-top:3px solid var(--dusk);padding-top:16px}
+.inc b{display:block;font-size:18px;margin-bottom:6px}
+.inc p{font-size:15px;color:#5D4A5E}
+.cta{background:var(--dusk);color:var(--sand);border-radius:36px;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.cta h2.t{margin:0;color:var(--sand)}
+.cta form{display:grid;gap:12px}
+.cta input,.cta select{font:16px 'Onest',sans-serif;border-radius:16px;border:1px solid rgba(201,182,228,.35);background:rgba(255,255,255,.06);color:var(--sand);padding:15px 18px}
+.cta input::placeholder{color:#A996BF}
+footer{padding:28px 0 40px;font-size:14px;color:#7B6474}
+@media (max-width:900px){
+  .wrap{padding:0 18px}
+  .top nav{display:none}.top .wa{margin-left:auto}
+  .copy{padding:28px 0 0}
+  h1{font-size:42px}
+  .copy p{font-size:17px;margin:16px 0 22px}
+  .dates{position:relative;right:auto;top:auto;width:auto;margin:28px 18px 220px}
+  .hero .bg img{object-position:50% 100%}
+  .hero .shade{background:
+    linear-gradient(180deg,rgba(26,16,38,.55) 0,rgba(26,16,38,.40) 45%,rgba(26,16,38,.10) 75%,rgba(26,16,38,0) 85%),
+    linear-gradient(90deg,rgba(26,16,38,.35) 0,rgba(26,16,38,0) 80%)}
+  .hero .sun{--r:50px;transform:translate(calc(-50% - 12px),calc(-50% - 12px))}
+  .plan,.cta{grid-template-columns:1fr}.inc{grid-template-columns:1fr 1fr}
+  h2.t{font-size:28px}.cta{padding:26px;border-radius:26px}
+  section{padding:48px 0}
+}
+</style>
+</head>
+<body>
+<div class="demo">Демо-лендинг для портфолио веб-разработчика. Туроператор, даты и цены вымышленные.</div>
+<header class="hero">
+  <picture class="bg" aria-hidden="true">
+    <source media="(max-width:900px)" type="image/avif" srcset="img/charyn-m-480.avif 480w, img/charyn-m-760.avif 760w" sizes="100vw">
+    <source media="(max-width:900px)" type="image/webp" srcset="img/charyn-m-480.webp 480w, img/charyn-m-760.webp 760w" sizes="100vw">
+    <source media="(max-width:900px)" srcset="img/charyn-m-480.jpg 480w, img/charyn-m-760.jpg 760w" sizes="100vw">
+    <source type="image/avif" srcset="img/charyn-1280.avif 1280w, img/charyn-1920.avif 1920w, img/charyn-2560.avif 2560w" sizes="100vw">
+    <source type="image/webp" srcset="img/charyn-1280.webp 1280w, img/charyn-1920.webp 1920w, img/charyn-2560.webp 2560w" sizes="100vw">
+    <img src="img/charyn-1920.jpg" srcset="img/charyn-1280.jpg 1280w, img/charyn-1920.jpg 1920w, img/charyn-2560.jpg 2560w" sizes="100vw"
+         alt="" width="1920" height="1272" fetchpriority="high" decoding="async">
+  </picture>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="sun" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="top"><a class="brand" href="#">TAU TRIP</a><nav><a href="#">Программа</a><a href="#">Что входит</a><a href="#">Даты</a><a href="#">Вопросы</a></nav><a class="wa" href="#">WhatsApp</a></div>
+    <div class="copy">
+      <h1>Чарын и Кольсай за выходные</h1>
+      <p>Выезд из Алматы в субботу в 6:00, возвращение в воскресенье к 21:00. Каньон на рассвете, ночёвка в гостевом доме и озеро без толп.</p>
+      <a class="btn btn-a" href="#form">Забронировать место</a>
+    </div>
+  </div>
+  <aside class="dates" aria-label="Ближайшие выезды">
+    <h2>Ближайшие выезды</h2>
+    <div class="date"><div><b>20–21 декабря</b><br><span>зимний маршрут</span></div><em>6 мест</em></div>
+    <div class="date low"><div><b>27–28 декабря</b><br><span>с новогодним ужином</span></div><em>2 места</em></div>
+    <div class="date"><div><b>3–4 января</b><br><span>зимний маршрут</span></div><em>11 мест</em></div>
+    <div class="price">Цена за человека<b>от 39 000 ₸</b></div>
+  </aside>
+</header>
+<main>
+<section>
+  <div class="wrap">
+    <h2 class="t">Два дня, расписанные по часам</h2>
+    <div class="plan">
+      <div class="day"><h3><small>Суббота</small>Каньон и дорога</h3>
+        <div class="step"><time>06:00</time><span>Сбор у ТРЦ, кофе и выезд на комфортном минивэне</span></div>
+        <div class="step"><time>10:30</time><span>Долина замков Чарына: спуск, прогулка 3 км, фотостоп</span></div>
+        <div class="step"><time>14:00</time><span>Обед у реки, дорога в Сати</span></div>
+        <div class="step"><time>19:00</time><span>Гостевой дом, баня и ужин</span></div>
+      </div>
+      <div class="day"><h3><small>Воскресенье</small>Озёра Кольсай</h3>
+        <div class="step"><time>08:00</time><span>Завтрак и выезд к первому озеру</span></div>
+        <div class="step"><time>09:30</time><span>Прогулка вдоль берега, по желанию — конная тропа</span></div>
+        <div class="step"><time>14:00</time><span>Обед и дорога в Алматы</span></div>
+        <div class="step"><time>21:00</time><span>Возвращение к месту сбора</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2 class="t">Уже в цене</h2>
+    <div class="inc">
+      <div><b>Трансфер</b><p>Минивэн с подогревом сидений и опытный водитель</p></div>
+      <div><b>Ночёвка</b><p>Номера на 2–3 человека в гостевом доме</p></div>
+      <div><b>Питание</b><p>Два обеда, ужин и завтрак</p></div>
+      <div><b>Гид</b><p>Сопровождение и экологические сборы парков</p></div>
+    </div>
+  </div>
+</section>
+<section style="padding-top:0" id="form">
+  <div class="wrap">
+    <div class="cta">
+      <h2 class="t">Бронь без предоплаты до вторника</h2>
+      <form onsubmit="return false"><input placeholder="Имя"><input placeholder="+7 (___) ___-__-__"><select><option>20–21 декабря</option><option>27–28 декабря</option></select><button class="btn btn-a" type="submit">Забронировать место</button></form>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">© 2026 Tau Trip — демо-проект.</div></footer>
+</body>
+</html>

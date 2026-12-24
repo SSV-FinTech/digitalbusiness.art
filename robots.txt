@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /thanks/
+Disallow: /kz/thanks/
+Disallow: /en/thanks/
+
+Sitemap: https://digitalbusiness.art/sitemap-index.xml
